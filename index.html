@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning</title>
+  <meta name="description" content="SuperSafe jointly learns a safe whole-body tracking policy and its safety certificate for humanoid robots.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans&family=Noto+Sans&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans', sans-serif; }
+    .publication-title { font-family: 'Google Sans', sans-serif; }
+    .publication-authors { font-family: 'Google Sans', sans-serif; }
+    .publication-authors a { color: #3273dc; }
+    .link-block a { margin: 0.25rem; }
+    .section-title { font-family: 'Google Sans', sans-serif; }
+    figure img { width: 100%; border-radius: 4px; }
+    .caption { font-size: 0.95rem; color: #4a4a4a; margin-top: 0.5rem; }
+    pre { background: #f5f5f5; border-radius: 4px; font-size: 0.85rem; white-space: pre-wrap; }
+    .todo { color: #b86e00; font-style: italic; }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-2 publication-title">SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning</h1>
+      <div class="is-size-5 publication-authors">
+        <span>Sangli Teng<sup>&dagger;</sup>,</span>
+        <span>Huixuan Cheng<sup>&dagger;</sup>,</span>
+        <span>Andy Yat Ho Liu,</span>
+        <span>Qiayuan Liao,</span>
+        <span>Koushil Sreenath</span>
+      </div>
+      <div class="is-size-6 publication-authors">
+        <span>University of California, Berkeley</span><br>
+        <span><sup>&dagger;</sup>Equal contribution</span>
+      </div>
+      <div class="link-block" style="margin-top:1rem;">
+        <a class="button is-dark is-rounded" href="#" title="Coming soon">Paper (coming soon)</a>
+        <a class="button is-dark is-rounded" href="#" title="Coming soon">arXiv (coming soon)</a>
+        <a class="button is-dark is-rounded" href="#" title="Coming soon">Video (coming soon)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container is-max-desktop">
+    <figure>
+      <img src="static/images/teaser.jpg" alt="Real-world dodging modes of SuperSafe: crouch, lean, leg lift and jump">
+    </figure>
+    <p class="caption has-text-centered">
+      A single safe tracking policy lets the humanoid track all 40 LAFAN1 motions while dodging obstacles:
+      (a) crouch, (b) lean, (c) leg lift, and (d) jump. These dodging motions emerge from constraints and are not part of the motion dataset.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Abstract</h2>
+    <div class="content has-text-justified">
+      <p>
+        General and expressive humanoid whole-body control requires tracking diverse human motions while maintaining safety in the physical world.
+        In this work, we present SuperSafe, a whole-body humanoid control framework that jointly synthesizes a safe tracking policy and its associated forward invariant set as the safety certificate.
+        SuperSafe formulates humanoid motion tracking as a safety-constrained optimal control problem and solves its epigraph form via bilevel optimization.
+        In the inner problem, we learn a budget-conditioned tracking policy through a differentiable world model. The budget specifies how much tracking performance may be sacrificed to ensure safety.
+        In the outer problem, we search for the optimal budget.
+        Our experiments show that the proposed method can track highly agile human motions on a physical humanoid robot while maintaining safety in dynamic environments.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Video</h2>
+    <p class="has-text-centered todo">Video coming soon.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Safety Specification</h2>
+    <figure>
+      <img src="static/images/corridors.jpg" alt="Spherical corridors for the safety constraints">
+    </figure>
+    <p class="caption has-text-centered">
+      Spherical corridors for the safety constraints. (a) Ball: spheres on the tracked bodies. (b) Ground Stick: each ankle sphere is replaced by three foot spheres.
+      (c) The ankle sphere for the Ball. (d) The foot spheres for the Ground Stick.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Real-World Results</h2>
+    <figure>
+      <img src="static/images/ball_zt.jpg" alt="Ball dodging with the safety budget over time">
+    </figure>
+    <p class="caption has-text-centered">
+      Real-world ball dodging. The budget <i>z<sub>t</sub></i> rises as the obstacle approaches, allowing larger deviation from the reference motion to avoid collision.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title">BibTeX</h2>
+<pre><code>@article{teng2027supersafe,
+  title   = {SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning},
+  author  = {Teng, Sangli and Cheng, Huixuan and Liu, Andy Yat Ho and Liao, Qiayuan and Sreenath, Koushil},
+  year    = {2027}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container has-text-centered">
+    <p class="is-size-7">Website template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> (CC BY-SA 4.0).</p>
+  </div>
+</footer>
+
+</body>
+</html>
