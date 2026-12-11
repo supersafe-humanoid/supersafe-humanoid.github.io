@@ -3,12 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Keep search engines away while the paper is under double-blind review; remove after the decision. -->
+  <meta name="robots" content="noindex, nofollow">
   <title>SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning</title>
   <meta name="description" content="SuperSafe jointly learns a safe whole-body tracking policy and its safety certificate for humanoid robots.">
+  <meta property="og:title" content="SuperSafe: Safe Humanoid Whole-Body Control">
+  <meta property="og:description" content="One policy tracks agile human motions on a Unitree G1 and dodges sticks and balls with whole-body motions that are not in the data.">
+  <meta property="og:image" content="https://supersafe-humanoid.github.io/static/images/teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 6v9c0 8-6 13-12 15C10 28 4 23 4 15V6z' fill='%231e4f91'/%3E%3Cpath d='m11 16 4 4 7-8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans&family=Noto+Sans&display=swap" rel="stylesheet">
   <style>
-    :root { --ink:#1f2937; --muted:#5b6472; --accent:#1e4f91; --accent-2:#3b82c4; --bg-alt:#f6f8fb; --line:#e5e9f0; }
+    :root { --ink:#1f2937; --muted:#5b6472; --accent:#1e4f91; --accent-2:#3b82c4; --bg-alt:#f6f8fb; --line:#e5e9f0;
+            --head:#D55E00; --waist:#0072B2; --legs:#009E73; --ground:#B8860B; }
     body { font-family: 'Noto Sans', sans-serif; color: var(--ink); background:#ffffff; }
     .publication-title { font-family: 'Google Sans', sans-serif; color: var(--ink) !important; line-height:1.25; }
     .publication-authors { font-family: 'Google Sans', sans-serif; color: var(--ink); }
@@ -18,17 +26,96 @@
     .link-block .button:hover { background: var(--accent-2); color:#fff; }
     .section-title { font-family: 'Google Sans', sans-serif; color: var(--ink) !important; }
     .section-title::after { content:""; display:block; width:48px; height:3px; background:var(--accent); margin:0.6rem auto 0; border-radius:2px; }
+    .section-sub { color: var(--muted); max-width: 46rem; margin: 0 auto 1.5rem; text-align:center; }
     .section.alt { background: var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
     figure img { width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(15,23,42,0.08); }
+    video { width: 100%; display:block; border-radius: 6px; background:#000; }
     .caption { font-size: 0.95rem; color: var(--muted); margin-top: 0.75rem; }
     .content p { color: var(--ink); line-height:1.7; }
+    .tldr { font-size: 1.08rem; line-height: 1.7; max-width: 52rem; margin: 1.5rem auto 0; }
     pre { background: #f3f5f8; border:1px solid var(--line); border-radius: 6px; font-size: 0.85rem; white-space: pre-wrap; color: var(--ink); }
     .todo { color: var(--muted); font-style: italic; }
+    .draft-note { border:1px dashed #c0392b; color:#c0392b; border-radius:6px; padding:0.5rem 0.75rem; font-size:0.85rem; margin-top:0.75rem; }
+
+    /* teaser: 2x2 looping clips */
+    .teaser-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; }
+    .teaser-grid .cell { position:relative; }
+    .vtag { position:absolute; left:8px; top:8px; padding:2px 8px; border-radius:999px; color:#fff; font-size:0.78rem;
+           font-family:'Google Sans',sans-serif; }
+    .t-head { background: var(--head); } .t-waist { background: var(--waist); } .t-legs { background: var(--legs); } .t-ground { background: var(--ground); }
+
+    /* dodge cards */
+    .group-title { font-family:'Google Sans',sans-serif; font-size:1.15rem; margin: 2rem 0 0.25rem; }
+    .group-title .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:middle; }
+    .group-sub { color: var(--muted); font-size:0.92rem; margin-bottom: 0.75rem; }
+    .cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+    .card-v .cell { position:relative; }
+    .legend { color: var(--muted); font-size:0.88rem; margin-bottom:1rem; }
+    .vtag-inline { display:inline-block; padding:1px 8px; border-radius:999px; color:#fff; font-size:0.78rem; font-family:'Google Sans',sans-serif; }
+    .card-v { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fff; }
+    .card-v video { border-radius:0; aspect-ratio: 4 / 5; object-fit: cover; }
+    .card-v .body { padding: 0.75rem 0.9rem 0.9rem; }
+    .card-v .name { font-family:'Google Sans',sans-serif; font-size:1.05rem; font-weight:600; }
+    .card-v .desc { color: var(--muted); font-size:0.88rem; margin-top:0.25rem; line-height:1.45; }
+    .speed { float:right; color: var(--muted); font-size:0.78rem; margin-top:0.2rem; }
+    .dual-labels { display:grid; grid-template-columns: 1fr 1fr; text-align:center; color: var(--muted); font-size:0.85rem; margin-top:0.4rem; }
+    @media (max-width: 768px) { .teaser-grid { grid-template-columns: repeat(2, 1fr); } .cards { grid-template-columns: repeat(2, 1fr); } }
+
     .footer { background: #ffffff; border-top:1px solid var(--line); }
     .footer a { color: var(--accent); }
+    .stats { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin: 1.75rem auto 0; max-width: 56rem; }
+    .stat { border:1px solid var(--line); border-radius:10px; padding:0.9rem 1rem; background:#fff; text-align:center; }
+    .stat .num { font-family:'Google Sans',sans-serif; font-size:1.6rem; color: var(--accent); line-height:1.2; }
+    .stat .num small { font-size:0.95rem; color: var(--muted); }
+    .stat .lbl { color: var(--muted); font-size:0.82rem; margin-top:0.3rem; line-height:1.35; }
+    .stats-note { text-align:center; color: var(--muted); font-size:0.78rem; margin-top:0.5rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:0.6rem; }
+    .chip { border:1px solid var(--line); border-radius:999px; padding:1px 10px; font-size:0.8rem; color: var(--muted); background:#fff; }
+    .steps { counter-reset: step; display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-top:1.25rem; }
+    .steps li { list-style:none; border:1px solid var(--line); border-radius:10px; padding:0.8rem 0.9rem; background:#fff; font-size:0.9rem; line-height:1.5; }
+    .steps li::before { counter-increment: step; content: counter(step); display:inline-block; width:22px; height:22px; border-radius:50%;
+                        background: var(--accent); color:#fff; text-align:center; font-size:0.8rem; line-height:22px; margin-right:6px; }
+    .steps b { font-family:'Google Sans',sans-serif; }
+    .long-block { margin-top: 2rem; }
+    .long-block h3 { font-family:'Google Sans',sans-serif; font-size:1.15rem; margin-bottom:0.25rem; }
+    @media (max-width: 768px) { .stats, .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } .publication-title { font-size:1.75rem !important; } }
+    figure img.flat { box-shadow:none; border:1px solid var(--line); background:#fff; }
+    @media (max-width: 768px) { figure.wide-fig { overflow-x:auto; } figure.wide-fig img { width:760px; max-width:none; } }
+
+    /* sticky section nav */
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 48px; }
+    .topnav { position:sticky; top:0; z-index:30; background:rgba(255,255,255,0.94); backdrop-filter: blur(6px);
+              border-bottom:1px solid var(--line); font-family:'Google Sans',sans-serif; font-size:0.9rem; }
+    .topnav .container { display:flex; align-items:center; gap:1.1rem; height:44px; overflow-x:auto; white-space:nowrap; padding:0 1rem; }
+    .topnav .brand { font-weight:600; color: var(--ink); margin-right:auto; }
+    .topnav a { color: var(--muted); }
+    .topnav a:hover { color: var(--accent); }
+    @media (max-width: 768px) { .topnav .brand { display:none; } .topnav .container { gap:0.9rem; } }
+    @media (max-width: 480px) { .topnav { font-size:0.8rem; } .topnav .container { gap:0.7rem; padding:0 0.6rem; justify-content:space-between; } .topnav .hide-sm { display:none; } }
+
+    /* BibTeX copy button */
+    .bib-wrap { position:relative; }
+    .copy-btn { position:absolute; top:8px; right:8px; border:1px solid var(--line); background:#fff; color: var(--muted);
+                border-radius:6px; font-size:0.78rem; padding:2px 10px; cursor:pointer; font-family:'Google Sans',sans-serif; }
+    .copy-btn:hover { color: var(--accent); border-color: var(--accent-2); }
   </style>
 </head>
 <body>
+
+<nav class="topnav">
+  <div class="container is-max-desktop">
+    <a class="brand" href="#">SuperSafe</a>
+    <a class="hide-sm" href="#video">Video</a>
+    <a href="#dodges">Dodges</a>
+    <a href="#rapid">Stress tests</a>
+    <a href="#sim">Results</a>
+    <a href="#budget">Safety budget</a>
+    <a href="#method">Method</a>
+    <a class="hide-sm" href="#BibTeX">BibTeX</a>
+  </div>
+</nav>
 
 <section class="hero">
   <div class="hero-body">
@@ -48,21 +135,35 @@
       <div class="link-block" style="margin-top:1rem;">
         <a class="button is-rounded" href="#" title="Coming soon">Paper (coming soon)</a>
         <a class="button is-rounded" href="#" title="Coming soon">arXiv (coming soon)</a>
-        <a class="button is-rounded" href="#" title="Coming soon">Video (coming soon)</a>
+        <a class="button is-rounded" href="#video">Video</a>
       </div>
     </div>
   </div>
 </section>
 
+<!-- Teaser: four dodge modes, real robot, 1x speed -->
 <section class="section" style="padding-top:0;">
   <div class="container is-max-desktop">
-    <figure>
-      <img src="static/images/teaser.jpg" alt="Real-world dodging modes of SuperSafe: crouch, lean, leg lift and jump">
-    </figure>
-    <p class="caption has-text-centered">
-      A single safe tracking policy lets the humanoid track all 40 LAFAN1 motions while dodging obstacles:
-      (a) crouch, (b) lean, (c) leg lift, and (d) jump. These dodging motions emerge from constraints and are not part of the motion dataset.
+    <div class="teaser-grid">
+      <div class="cell"><video src="static/videos/dodge_crouch.mp4" poster="static/videos/dodge_crouch.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-head">Head &middot; crouch</span></div>
+      <div class="cell"><video src="static/videos/dodge_sidestep.mp4" poster="static/videos/dodge_sidestep.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-waist">Waist &middot; sidestep</span></div>
+      <div class="cell"><video src="static/videos/dodge_leglift.mp4" poster="static/videos/dodge_leglift.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-legs">Legs &middot; leg lift</span></div>
+      <div class="cell"><video src="static/videos/dodge_jump.mp4" poster="static/videos/dodge_jump.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-ground">Ground &middot; jump</span></div>
+    </div>
+    <p class="tldr">
+      <b><i>Can a humanoid keep tracking agile human motions and still get out of the way?</i></b>
+      SuperSafe treats safety as a hard constraint on motion tracking. One policy, trained through a learned world model,
+      tracks all 40 LAFAN1 motions and learns a <i>budget</i> for how much tracking it may give up to stay safe.
+      On a Unitree G1 it crouches, leans, lifts a leg or jumps depending on where the obstacle comes from;
+      none of these dodges are in the motion data.
     </p>
+    <div class="stats">
+      <div class="stat"><div class="num">1 <small>policy</small></div><div class="lbl">tracks all 40 LAFAN1 motions while dodging</div></div>
+      <div class="stat"><div class="num">90.8% <small>vs 58.0%</small></div><div class="lbl">dodge rate, ball, SuperSafe vs best baseline</div></div>
+      <div class="stat"><div class="num">93.5% <small>vs 31.0%</small></div><div class="lbl">dodge rate, ground stick, SuperSafe vs best baseline</div></div>
+      <div class="stat"><div class="num">&asymp;7&times;</div><div class="lbl">fewer collisions when an attack starts inside the learned safe set (ball)</div></div>
+    </div>
+    <p class="stats-note">Simulation results from the paper; baselines (EFPPO, RCRL, PAC-MAN) are compared on the same five LAFAN1 clips.</p>
   </div>
 </section>
 
@@ -82,46 +183,153 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="video">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Video</h2>
-    <p class="has-text-centered todo">Video coming soon.</p>
+    <video src="static/videos/demo_v27_720p.mp4" poster="static/videos/demo_v27_720p.jpg" controls playsinline preload="metadata"></video>
+    <p class="draft-note">Draft: local 720p copy of the Twitter demo (v27, 11&nbsp;MB). For the live site, upload it to YouTube (unlisted) and embed it instead.</p>
   </div>
 </section>
 
-<section class="section alt">
+<!-- Dodge modes, grouped by where the obstacle comes from (layout after the BARE project page) -->
+<section class="section alt" id="dodges">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Dodging Behaviors</h2>
+    <p class="section-sub">One policy, real robot, 1&times; speed. The robot picks a different whole-body response depending on which body part the obstacle threatens.</p>
+
+    <p class="legend has-text-centered"><span class="vtag-inline t-head">Head</span> stick at head height &nbsp; <span class="vtag-inline t-waist">Waist</span> at the torso &nbsp; <span class="vtag-inline t-legs">Legs</span> low, at the legs &nbsp; <span class="vtag-inline t-ground">Ground</span> swept along the floor</p>
+    <div class="cards">
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_crouch.mp4" poster="static/videos/dodge_crouch.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-head">Head</span></div>
+        <div class="body"><span class="speed">1&times;</span><div class="name">Crouch</div><div class="desc">Drops the head and torso under the swing, then stands back up into the motion.</div></div></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_bend.mp4" poster="static/videos/dodge_bend.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-head">Head</span></div>
+        <div class="body"><span class="speed">1&times;</span><div class="name">Forward bend</div><div class="desc">Bends forward at the waist so the stick passes over the back.</div></div></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_sidestep.mp4" poster="static/videos/dodge_sidestep.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-waist">Waist</span></div>
+        <div class="body"><span class="speed">1&times;</span><div class="name">Sidestep</div><div class="desc">Shifts the body sideways out of the swing while keeping its balance.</div></div></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_leglift.mp4" poster="static/videos/dodge_leglift.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-legs">Legs</span></div>
+        <div class="body"><span class="speed">1&times;</span><div class="name">Leg lift</div><div class="desc">Lifts the threatened leg over the stick on one foot.</div></div></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_jump.mp4" poster="static/videos/dodge_jump.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-ground">Ground</span></div>
+        <div class="body"><span class="speed">1&times;</span><div class="name">Jump</div><div class="desc">Jumps with both feet as the stick sweeps under the robot.</div></div></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_onelegjump.mp4" poster="static/videos/dodge_onelegjump.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-ground">Ground</span></div>
+        <div class="body"><span class="speed">1&times;</span><div class="name">Single-leg jump</div><div class="desc">Hops over the stick from one leg.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rapid">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Stress Test: Rapid Consecutive Swings</h2>
+    <p class="section-sub">Swings come one after another with little time to recover. Side and wide views, synchronized, 1&times; speed.</p>
+    <video src="static/videos/rapid_d1_dualview.mp4" poster="static/videos/rapid_d1_dualview.jpg" data-autoplay muted loop playsinline preload="none"></video>
+    <div class="dual-labels"><span>Side view</span><span>Wide view</span></div>
+    <div class="chips"><span class="chip">Trial D1</span><span class="chip">16&nbsp;s</span><span class="chip">1&times; speed</span><span class="chip">two cameras, synchronized</span></div>
+    <p class="draft-note">Draft: trial D1 (IMG_2699 + IMG_5883), 16&nbsp;s. The trial ends with a fall at about 20&nbsp;s, cut here.</p>
+  </div>
+</section>
+
+<section class="section" id="long" style="padding-top:0;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Over a Minute of Continuous Attacks</h2>
+    <p class="section-sub">Two of the longest real-world runs, played in full at 1&times;. The robot keeps tracking its reference motion between attacks, and neither run ends in a fall.</p>
+    <div class="long-block">
+      <h3>Swung stick, from changing directions</h3>
+      <video src="static/videos/long_d5_dualview.mp4" poster="static/videos/long_d5_dualview.jpg" controls muted playsinline preload="metadata"></video>
+      <div class="dual-labels"><span>Side view</span><span>Wide view</span></div>
+      <div class="chips"><span class="chip">Trial D5</span><span class="chip">66&nbsp;s</span><span class="chip">1&times; speed</span><span class="chip">the operator walks around the robot</span></div>
+    </div>
+    <div class="long-block">
+      <h3>Stick swept along the floor</h3>
+      <video src="static/videos/long_j5_dualview.mp4" poster="static/videos/long_j5_dualview.jpg" controls muted playsinline preload="metadata"></video>
+      <div class="dual-labels"><span>Side view</span><span>Wide view</span></div>
+      <div class="chips"><span class="chip">Trial J5</span><span class="chip">70&nbsp;s</span><span class="chip">1&times; speed</span><span class="chip">repeated sweeps under the feet</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="sim">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Simulation Results</h2>
+    <p class="section-sub">Thousands of simulated attacks on the G1. SuperSafe dodges far more often than safe-RL baselines, and attacks that start inside its learned safe set rarely end in a collision.</p>
+    <figure class="wide-fig">
+      <img class="flat" src="static/images/sim_results.svg" alt="Dodge rate of SuperSafe, PAC-MAN, RCRL and EFPPO for ball and ground stick attacks, and collision rate inside versus outside the learned safe set">
+    </figure>
+    <p class="caption has-text-centered">
+      Left: dodge rate on five LAFAN1 clips (dance, walk, fight, jumps, run). EFPPO, RCRL and PAC-MAN are trained on each clip separately; SuperSafe is the one policy for all 40 motions.
+      Right: collision rate when an attack starts inside or outside the learned safe set (18,312 ball and 17,973 ground-stick attacks in 2,048 environments).
+    </p>
+    <p class="draft-note">Draft: numbers from the Overleaf tables as of Dec&nbsp;10 (baseline table, single-motion block; Table&nbsp;III). If they change, edit and re-run <code>figures/web_sim_results.py</code>.</p>
+  </div>
+</section>
+
+<section class="section" id="budget">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Learned Safety Budget</h2>
+    <p class="section-sub">The budget <i>z<sub>t</sub></i> sets how far the policy may deviate from the reference motion to stay safe.</p>
+    <figure>
+      <img src="static/images/stick_zt.jpg" alt="Ground stick jump with the safety budget over time">
+    </figure>
+    <p class="caption has-text-centered">
+      Real-world ground stick. The budget <i>z<sub>t</sub></i> peaks shortly before the stick reaches the feet (33.23&nbsp;s), and the robot jumps as the stick passes under it (33.49&nbsp;s). Bottom: horizontal stick-to-robot distance.
+    </p>
+    <figure style="margin-top:2rem;">
+      <img src="static/images/ball_zt.jpg" alt="Ball dodging with the safety budget over time">
+    </figure>
+    <p class="caption has-text-centered">
+      Real-world ball dodge: budget <i>z<sub>t</sub></i> and ball-to-torso distance (closest 0.74&nbsp;m at 5.28&nbsp;s).
+    </p>
+    <p class="draft-note">Draft: the old caption said "z<sub>t</sub> rises as the obstacle approaches", but in this ball clip z<sub>t</sub> is highest at 3.8&ndash;4.6&nbsp;s and falls toward the closest approach. Caption kept neutral until HX checks it.</p>
+  </div>
+</section>
+
+<section class="section alt" id="method">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Method</h2>
+    <div class="content has-text-justified">
+      <p>
+        SuperSafe poses safe motion tracking as a constrained optimal control problem: follow the reference motion as closely as possible,
+        subject to a collision constraint at every time step. Instead of weighing safety against tracking with hand-tuned penalties,
+        it solves the <i>epigraph form</i> of this problem, which adds a budget <i>z</i> on the tracking cost.
+      </p>
+    </div>
+    <ol class="steps">
+      <li><b>World model.</b> Learn a differentiable model of the G1's dynamics from simulation rollouts.</li>
+      <li><b>Inner problem.</b> Train a budget-conditioned policy by backpropagating through the world model: safety first, then tracking within the budget.</li>
+      <li><b>Outer problem.</b> Find the smallest budget that the learned values predict to be safe, and distill it into a budget network.</li>
+      <li><b>Deployment.</b> The budget network picks <i>z<sub>t</sub></i> from the current observation; the policy tracks the motion within it.</li>
+    </ol>
+    <figure class="wide-fig" style="margin-top:1.75rem;">
+      <a href="static/images/method.png" target="_blank" rel="noopener"><img class="flat" src="static/images/method.png" alt="SuperSafe overview: world model learning, budget-conditioned policy optimization, budget search, and deployment"></a>
+    </figure>
+    <p class="caption has-text-centered">
+      Overview. A world model is learned from simulation rollouts. The budget-conditioned policy is optimized through world-model rollouts (inner problem),
+      the budget search picks the smallest budget <i>z</i><sup>&#9733;</sup> whose predicted value is safe (outer problem), and the robot runs the policy with that budget.
+    </p>
+    <p class="draft-note">Draft: Fig.&nbsp;2 cropped from the Dec&nbsp;3 submission PDF. The paper still has an open comment on the deployment formula (observation instead of state); swap in the final figure once it is settled.</p>
+  </div>
+</section>
+
+<section class="section" id="spec">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Safety Specification</h2>
     <figure>
-      <img src="static/images/corridors.jpg" alt="Spherical corridors for the safety constraints">
+      <img src="static/images/corridors.jpg" alt="Collision spheres used in the safety constraints">
     </figure>
     <p class="caption has-text-centered">
-      Spherical corridors for the safety constraints. (a) Ball: spheres on the tracked bodies. (b) Ground Stick: each ankle sphere is replaced by three foot spheres.
+      Collision spheres used in the safety constraints. (a) Ball: spheres on the tracked bodies. (b) Ground Stick: each ankle sphere is replaced by three foot spheres.
       (c) The ankle sphere for the Ball. (d) The foot spheres for the Ground Stick.
     </p>
   </div>
 </section>
 
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 section-title has-text-centered">Real-World Results</h2>
-    <figure>
-      <img src="static/images/ball_zt.jpg" alt="Ball dodging with the safety budget over time">
-    </figure>
-    <p class="caption has-text-centered">
-      Real-world ball dodging. The budget <i>z<sub>t</sub></i> rises as the obstacle approaches, allowing larger deviation from the reference motion to avoid collision.
-    </p>
-  </div>
-</section>
-
-<section class="section" id="BibTeX">
+<section class="section alt" id="BibTeX">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">BibTeX</h2>
-<pre><code>@article{teng2027supersafe,
-  title   = {SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning},
-  author  = {Teng, Sangli and Cheng, Huixuan and Liu, Andy Yat Ho and Liao, Qiayuan and Sreenath, Koushil},
-  year    = {2027}
-}</code></pre>
+<div class="bib-wrap"><button class="copy-btn" type="button" onclick="copyBib(this)">Copy</button>
+<pre><code id="bibtex">@misc{teng2027supersafe,
+  title  = {SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning},
+  author = {Teng, Sangli and Cheng, Huixuan and Liu, Andy Yat Ho and Liao, Qiayuan and Sreenath, Koushil},
+  year   = {2026},
+  note   = {Preprint}
+}</code></pre></div>
   </div>
 </section>
 
@@ -130,6 +338,28 @@
     <p class="is-size-7">Website template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> (CC BY-SA 4.0).</p>
   </div>
 </footer>
+
+<script>
+  // Copy the BibTeX entry.
+  function copyBib(btn) {
+    navigator.clipboard.writeText(document.getElementById('bibtex').innerText).then(function () {
+      btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+    });
+  }
+  // Short clips loop on their own and play only while on screen; below the teaser they load only when first seen.
+  // If the browser blocks autoplay (e.g. iPhone Low Power Mode), show the play button instead.
+  (function () {
+    var vids = document.querySelectorAll('video[autoplay], video[data-autoplay]');
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { var p = v.play(); if (p) p.catch(function () { v.controls = true; }); } else { v.pause(); }
+      });
+    }, { threshold: 0.1 });
+    vids.forEach(function (v) { io.observe(v); });
+  })();
+</script>
 
 </body>
 </html>
