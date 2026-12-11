@@ -93,7 +93,7 @@
     .topnav a { color: var(--muted); }
     .topnav a:hover { color: var(--accent); }
     @media (max-width: 768px) { .topnav .brand { display:none; } .topnav .container { gap:0.9rem; } }
-    @media (max-width: 480px) { .topnav { font-size:0.8rem; } .topnav .container { gap:0.7rem; padding:0 0.6rem; justify-content:space-between; } }
+    @media (max-width: 480px) { .topnav { font-size:0.8rem; } .topnav .container { gap:0.7rem; padding:0 0.6rem; justify-content:space-between; } .topnav .hide-sm { display:none; } }
 
     /* BibTeX copy button */
     .bib-wrap { position:relative; }
@@ -107,12 +107,13 @@
 <nav class="topnav">
   <div class="container is-max-desktop">
     <a class="brand" href="#">SuperSafe</a>
-    <a href="#video">Video</a>
+    <a class="hide-sm" href="#video">Video</a>
     <a href="#dodges">Dodges</a>
     <a href="#rapid">Stress tests</a>
+    <a href="#sim">Results</a>
     <a href="#budget">Safety budget</a>
     <a href="#method">Method</a>
-    <a href="#BibTeX">BibTeX</a>
+    <a class="hide-sm" href="#BibTeX">BibTeX</a>
   </div>
 </nav>
 
@@ -198,17 +199,17 @@
 
     <p class="legend has-text-centered"><span class="vtag-inline t-head">Head</span> stick at head height &nbsp; <span class="vtag-inline t-waist">Waist</span> at the torso &nbsp; <span class="vtag-inline t-legs">Legs</span> low, at the legs &nbsp; <span class="vtag-inline t-ground">Ground</span> swept along the floor</p>
     <div class="cards">
-      <div class="card-v"><div class="cell"><video src="static/videos/dodge_crouch.mp4" poster="static/videos/dodge_crouch.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-head">Head</span></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_crouch.mp4" poster="static/videos/dodge_crouch.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-head">Head</span></div>
         <div class="body"><span class="speed">1&times;</span><div class="name">Crouch</div><div class="desc">Drops the head and torso under the swing, then stands back up into the motion.</div></div></div>
-      <div class="card-v"><div class="cell"><video src="static/videos/dodge_bend.mp4" poster="static/videos/dodge_bend.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-head">Head</span></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_bend.mp4" poster="static/videos/dodge_bend.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-head">Head</span></div>
         <div class="body"><span class="speed">1&times;</span><div class="name">Forward bend</div><div class="desc">Bends forward at the waist so the stick passes over the back.</div></div></div>
-      <div class="card-v"><div class="cell"><video src="static/videos/dodge_sidestep.mp4" poster="static/videos/dodge_sidestep.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-waist">Waist</span></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_sidestep.mp4" poster="static/videos/dodge_sidestep.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-waist">Waist</span></div>
         <div class="body"><span class="speed">1&times;</span><div class="name">Sidestep</div><div class="desc">Shifts the body sideways out of the swing while keeping its balance.</div></div></div>
-      <div class="card-v"><div class="cell"><video src="static/videos/dodge_leglift.mp4" poster="static/videos/dodge_leglift.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-legs">Legs</span></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_leglift.mp4" poster="static/videos/dodge_leglift.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-legs">Legs</span></div>
         <div class="body"><span class="speed">1&times;</span><div class="name">Leg lift</div><div class="desc">Lifts the threatened leg over the stick on one foot.</div></div></div>
-      <div class="card-v"><div class="cell"><video src="static/videos/dodge_jump.mp4" poster="static/videos/dodge_jump.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-ground">Ground</span></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_jump.mp4" poster="static/videos/dodge_jump.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-ground">Ground</span></div>
         <div class="body"><span class="speed">1&times;</span><div class="name">Jump</div><div class="desc">Jumps with both feet as the stick sweeps under the robot.</div></div></div>
-      <div class="card-v"><div class="cell"><video src="static/videos/dodge_onelegjump.mp4" poster="static/videos/dodge_onelegjump.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-ground">Ground</span></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_onelegjump.mp4" poster="static/videos/dodge_onelegjump.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-ground">Ground</span></div>
         <div class="body"><span class="speed">1&times;</span><div class="name">Single-leg jump</div><div class="desc">Hops over the stick from one leg.</div></div></div>
     </div>
   </div>
@@ -218,10 +219,10 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Stress Test: Rapid Consecutive Swings</h2>
     <p class="section-sub">Swings come one after another with little time to recover. Side and wide views, synchronized, 1&times; speed.</p>
-    <video src="static/videos/rapid_d1_dualview.mp4" poster="static/videos/rapid_d1_dualview.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <video src="static/videos/rapid_d1_dualview.mp4" poster="static/videos/rapid_d1_dualview.jpg" data-autoplay muted loop playsinline preload="none"></video>
     <div class="dual-labels"><span>Side view</span><span>Wide view</span></div>
     <div class="chips"><span class="chip">Trial D1</span><span class="chip">16&nbsp;s</span><span class="chip">1&times; speed</span><span class="chip">two cameras, synchronized</span></div>
-    <p class="draft-note">Draft: trial D1 (IMG_2699 + IMG_5883), 16&nbsp;s. The trial ends with a fall at about 20&nbsp;s, cut here. People are in the frame: check consent or blur faces before publishing.</p>
+    <p class="draft-note">Draft: trial D1 (IMG_2699 + IMG_5883), 16&nbsp;s. The trial ends with a fall at about 20&nbsp;s, cut here. Faces are blurred automatically; please spot-check.</p>
   </div>
 </section>
 
@@ -241,11 +242,26 @@
       <div class="dual-labels"><span>Side view</span><span>Wide view</span></div>
       <div class="chips"><span class="chip">Trial J5</span><span class="chip">70&nbsp;s</span><span class="chip">1&times; speed</span><span class="chip">repeated sweeps under the feet</span></div>
     </div>
-    <p class="draft-note">Draft: people (the operators and a person at the desk) are visible in both runs; check consent or blur faces before publishing.</p>
+    <p class="draft-note">Draft: the faces of the operators and the person at the desk are blurred automatically (macOS Vision face and pose detection, tracked over time); please spot-check before publishing.</p>
   </div>
 </section>
 
-<section class="section alt" id="budget">
+<section class="section alt" id="sim">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Simulation Results</h2>
+    <p class="section-sub">Thousands of simulated attacks on the G1. SuperSafe dodges far more often than safe-RL baselines, and attacks that start inside its learned safe set rarely end in a collision.</p>
+    <figure class="wide-fig">
+      <img class="flat" src="static/images/sim_results.svg" alt="Dodge rate of SuperSafe, PAC-MAN, RCRL and EFPPO for ball and ground stick attacks, and collision rate inside versus outside the learned safe set">
+    </figure>
+    <p class="caption has-text-centered">
+      Left: dodge rate on five LAFAN1 clips (dance, walk, fight, jumps, run). EFPPO, RCRL and PAC-MAN are trained on each clip separately; SuperSafe is the one policy for all 40 motions.
+      Right: collision rate when an attack starts inside or outside the learned safe set (18,312 ball and 17,973 ground-stick attacks in 2,048 environments).
+    </p>
+    <p class="draft-note">Draft: numbers from the Overleaf tables as of Dec&nbsp;10 (baseline table, single-motion block; Table&nbsp;III). If they change, edit and re-run <code>figures/web_sim_results.py</code>.</p>
+  </div>
+</section>
+
+<section class="section" id="budget">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Learned Safety Budget</h2>
     <p class="section-sub">The budget <i>z<sub>t</sub></i> sets how far the policy may deviate from the reference motion to stay safe.</p>
@@ -265,7 +281,7 @@
   </div>
 </section>
 
-<section class="section" id="method">
+<section class="section alt" id="method">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Method</h2>
     <div class="content has-text-justified">
@@ -292,7 +308,7 @@
   </div>
 </section>
 
-<section class="section alt" id="spec">
+<section class="section" id="spec">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Safety Specification</h2>
     <figure>
@@ -305,7 +321,7 @@
   </div>
 </section>
 
-<section class="section" id="BibTeX">
+<section class="section alt" id="BibTeX">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">BibTeX</h2>
 <div class="bib-wrap"><button class="copy-btn" type="button" onclick="copyBib(this)">Copy</button>
@@ -331,10 +347,10 @@
       btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
     });
   }
-  // Short clips loop on their own and play only while on screen.
+  // Short clips loop on their own and play only while on screen; below the teaser they load only when first seen.
   // If the browser blocks autoplay (e.g. iPhone Low Power Mode), show the play button instead.
   (function () {
-    var vids = document.querySelectorAll('video[autoplay]');
+    var vids = document.querySelectorAll('video[autoplay], video[data-autoplay]');
     if (!('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
