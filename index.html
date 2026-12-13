@@ -107,6 +107,9 @@
     @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } .publication-title { font-size:1.75rem !important; } }
     figure img.flat { box-shadow:none; border:1px solid var(--line); background:#fff; }
     @media (max-width: 768px) { figure.wide-fig { overflow-x:auto; } figure.wide-fig img { width:760px; max-width:none; } }
+    /* phones get a one-column version of the results chart, and ragged-right text instead of justified */
+    @media (max-width: 768px) { figure.wide-fig.sim-fig { overflow-x:visible; } figure.wide-fig.sim-fig img { width:100%; max-width:460px; display:block; margin:0 auto; }
+                                .has-text-justified { text-align:left !important; } }
 
     /* sticky section nav */
     html { scroll-behavior: smooth; }
@@ -274,13 +277,16 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Simulation Results</h2>
     <p class="section-sub">Thousands of simulated attacks on the G1. SuperSafe dodges far more often than the baselines, and an attack that starts inside its learned safe set is 5&ndash;7&times; less likely to end in a collision.</p>
-    <figure class="wide-fig">
-      <img class="flat" src="static/images/sim_results.svg" alt="Dodge rate of SuperSafe, ResSafe, PAC-MAN, RCRL and EFPPO for ball and ground stick attacks, and collision rate inside versus outside the learned safe set">
+    <figure class="wide-fig sim-fig">
+      <picture>
+        <source media="(max-width: 768px)" srcset="static/images/sim_results_mobile.svg">
+        <img class="flat" src="static/images/sim_results.svg" alt="Dodge rate of SuperSafe, ResSafe, PAC-MAN, RCRL and EFPPO for ball and ground stick attacks, and collision rate inside versus outside the learned safe set">
+      </picture>
     </figure>
     <p class="caption has-text-centered">
-      Left: dodge rate. Top group: one policy for all 40 LAFAN1 motions; ResSafe adds a learned residual safety policy on top of a frozen tracking policy.
+      Dodge rate, top group: one policy for all 40 LAFAN1 motions; ResSafe adds a learned residual safety policy on top of a frozen tracking policy.
       Bottom group: five LAFAN1 clips (dance, walk, fight, jumps, run); EFPPO, RCRL and PAC-MAN are trained on each clip separately, and SuperSafe is the same all-motion policy evaluated on those clips.
-      Right: collision rate when an attack starts inside or outside the learned safe set (18,312 ball and 17,973 ground-stick attacks in 2,048 environments).
+      Collision rate: how often an attack ends in a collision when it starts inside or outside the learned safe set (18,312 ball and 17,973 ground-stick attacks in 2,048 environments).
     </p>
     <p class="draft-note">Draft: numbers checked against the Overleaf tables on Dec&nbsp;12 (baseline table, both blocks; Table&nbsp;III). If they change, edit and re-run <code>figures/web_sim_results.py</code>.</p>
   </div>
