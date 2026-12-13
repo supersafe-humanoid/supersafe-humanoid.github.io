@@ -378,13 +378,14 @@
 <section class="section" id="spec">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Safety Specification</h2>
-    <figure>
-      <img src="static/images/corridors.jpg" alt="Collision spheres used in the safety constraints">
+    <figure style="max-width:420px; margin:0 auto;">
+      <img src="static/images/safety_spheres.jpg" alt="The G1 in a T-pose with collision spheres on the head, torso, pelvis, arms, legs and feet">
     </figure>
     <p class="caption has-text-centered">
-      Collision spheres used in the safety constraints. (a) Ball: spheres on the tracked bodies. (b) Ground Stick: each ankle sphere is replaced by three foot spheres.
-      (c) The ankle sphere for the Ball. (d) The foot spheres for the Ground Stick.
+      Spherical safety constraints. Collision spheres are attached to the tracked bodies of the G1: the head and torso, the pelvis,
+      a chain along each arm, the hips and knees, and three small spheres on each foot. The safety constraint requires every sphere to stay clear of the obstacle.
     </p>
+    <p class="draft-note">Draft: new figure from the final paper (<code>fig/safe_humanoid_tpose.pdf</code>, Dec&nbsp;13). The paper&rsquo;s caption is still one line (KS asked for 1&ndash;2 sentences); match this caption to it once it is written.</p>
   </div>
 </section>
 
