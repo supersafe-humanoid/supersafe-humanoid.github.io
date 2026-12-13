@@ -174,7 +174,7 @@
   <div class="container is-max-desktop">
     <div class="teaser-grid">
       <div class="cell"><video src="static/videos/dodge_crouch.mp4" poster="static/videos/dodge_crouch.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-head">Head &middot; crouch</span></div>
-      <div class="cell"><video src="static/videos/dodge_sidestep.mp4" poster="static/videos/dodge_sidestep.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-waist">Waist &middot; lean away</span></div>
+      <div class="cell"><video src="static/videos/dodge_lean.mp4" poster="static/videos/dodge_lean.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-waist">Waist &middot; lean away</span></div>
       <div class="cell"><video src="static/videos/dodge_leglift.mp4" poster="static/videos/dodge_leglift.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-legs">Legs &middot; leg lift</span></div>
       <div class="cell"><video src="static/videos/dodge_jump.mp4" poster="static/videos/dodge_jump.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-ground">Ground &middot; jump</span></div>
     </div>
@@ -231,8 +231,8 @@
         <div class="body"><span class="speed">1&times;</span><div class="name">Crouch</div><div class="desc">Drops the head and torso under the swing, then stands back up into the motion.</div></div></div>
       <div class="card-v"><div class="cell"><video src="static/videos/dodge_bend.mp4" poster="static/videos/dodge_bend.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-head">Head</span></div>
         <div class="body"><span class="speed">1&times;</span><div class="name">Forward bend</div><div class="desc">Bends forward at the waist so the stick passes over the back.</div></div></div>
-      <div class="card-v"><div class="cell"><video src="static/videos/dodge_sidestep.mp4" poster="static/videos/dodge_sidestep.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-waist">Waist</span></div>
-        <div class="body"><span class="speed">1&times;</span><div class="name">Lean away</div><div class="desc">Leans the torso away from the swing while keeping its balance.</div></div></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_lean.mp4" poster="static/videos/dodge_lean.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-waist">Waist</span></div>
+        <div class="body"><span class="speed">1&times;</span><div class="name">Lean away</div><div class="desc">Raises its arms and leans the torso away from a waist-high swing, then returns to the motion.</div></div></div>
       <div class="card-v"><div class="cell"><video src="static/videos/dodge_leglift.mp4" poster="static/videos/dodge_leglift.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-legs">Legs</span></div>
         <div class="body"><span class="speed">1&times;</span><div class="name">Leg lift</div><div class="desc">Lifts the threatened leg over the stick on one foot.</div></div></div>
       <div class="card-v"><div class="cell"><video src="static/videos/dodge_jump.mp4" poster="static/videos/dodge_jump.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-ground">Ground</span></div>
@@ -312,7 +312,7 @@
       <div class="zt-grid">
       <video src="static/videos/zt_stick.mp4" poster="static/videos/zt_stick.jpg" data-autoplay muted loop playsinline preload="none"></video>
       <div class="zt-plot" title="Click to jump to this moment">
-        <img src="static/images/zt_stick.svg" alt="Safety budget z_t and stick-to-pelvis distance over the 4 s clip">
+        <img src="static/images/zt_stick.svg" alt="Safety budget z_t and the stick-to-robot distance in the xy-plane over the 4 s clip">
         <div class="zt-cursor"></div><div class="zt-dot"></div>
       </div>
       </div>
@@ -327,11 +327,11 @@
     </div>
 
     <div class="zt" data-key="head">
-      <h3 class="zt-title">Leaning away from a head-height swing</h3>
+      <h3 class="zt-title">Crouching under a head-height swing</h3>
       <div class="zt-grid">
       <video src="static/videos/zt_head.mp4" poster="static/videos/zt_head.jpg" data-autoplay muted loop playsinline preload="none"></video>
       <div class="zt-plot" title="Click to jump to this moment">
-        <img src="static/images/zt_head.svg" alt="Safety budget z_t and ball-to-pelvis distance over the 4 s clip">
+        <img src="static/images/zt_head.svg" alt="Safety budget z_t and the ball-to-robot distance over the 4 s clip">
         <div class="zt-cursor"></div><div class="zt-dot"></div>
       </div>
       </div>
@@ -340,7 +340,7 @@
         <span class="zt-speed"><button data-r="1">1&times;</button><button data-r="0.5">&frac12;&times;</button><button data-r="0.25">&frac14;&times;</button><button class="zt-pp">Pause</button></span>
       </div>
       <p class="caption has-text-centered">
-        <i>z<sub>t</sub></i> is highest (3.7, at 1.08&nbsp;s) while the stick is still coming in; the robot leans back as it passes closest (0.74&nbsp;m at 2.28&nbsp;s). This is the Ball setting: a marker on the stick&rsquo;s tip stands in for the ball.
+        <i>z<sub>t</sub></i> is highest (3.7, at 1.08&nbsp;s) while the stick is still coming in; the robot crouches under it as it passes closest (0.74&nbsp;m at 2.28&nbsp;s). This is the Ball setting: a marker on the stick&rsquo;s tip stands in for the ball.
         <a href="static/images/ball_zt.jpg" target="_blank" rel="noopener">Still frames</a>
       </p>
     </div>
