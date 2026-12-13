@@ -290,13 +290,13 @@
     </p>
     <p class="draft-note">Draft: numbers checked against the Overleaf tables on Dec&nbsp;12 (baseline table, both blocks; Table&nbsp;III). If they change, edit and re-run <code>figures/web_sim_results.py</code>.</p>
     <div class="long-block" style="margin-top:2.5rem;">
-      <h3>Same attacks, side by side: EFPPO vs SuperSafe</h3>
+      <h3>Same attacks, with and without the safety constraints</h3>
       <video src="static/videos/sim_compare.mp4" poster="static/videos/sim_compare.jpg" data-autoplay muted loop playsinline preload="none"></video>
       <p class="caption has-text-centered">
-        Both rows face the same ball throws, then the same ground-stick sweeps; left and right are two camera views of one rollout.
-        A ball or stick turns red when it hits the robot. EFPPO is hit again and again, while SuperSafe gets out of the way every time in this clip.
+        Both rows track the same reference motion (the green ghost) and face the same ball throws, then the same ground-stick sweeps; left and right are two camera views of one rollout.
+        Top: tracking only, with no safety constraints. Bottom: SuperSafe. A ball or stick turns red when it hits the robot: the top robot is hit by almost every attack, the bottom one by none in this clip.
       </p>
-      <p class="draft-note">Draft: cut from HX&rsquo;s <code>sim_efppo.mp4</code> (Nov&nbsp;27, 39&nbsp;s). The file has no labels; top&nbsp;=&nbsp;EFPPO, bottom&nbsp;=&nbsp;SuperSafe is inferred because only the top row ever turns red (about 18 hits vs none). HX: please confirm, and that the bottom row is the final policy. Re-cut with <code>website_tools/make_sim_compare.py</code>.</p>
+      <p class="draft-note">Draft: cut from HX&rsquo;s <code>sim_efppo.mp4</code> (Nov&nbsp;27, 39&nbsp;s), with the same row labels as the Twitter demo (without / with safety constraints). HX: is the bottom row the final policy? Re-cut with <code>website_tools/make_sim_compare.py</code>.</p>
     </div>
   </div>
 </section>
