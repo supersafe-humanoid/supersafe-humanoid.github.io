@@ -350,13 +350,13 @@
       <li><b>Deployment.</b> The budget network picks <i>z<sub>t</sub></i> from the current observation; the policy tracks the motion within it.</li>
     </ol>
     <figure class="wide-fig" style="margin-top:1.75rem;">
-      <a href="static/images/method.png" target="_blank" rel="noopener"><img class="flat" src="static/images/method.png" alt="SuperSafe overview: world model learning, budget-conditioned policy optimization, budget search, and deployment"></a>
+      <a href="static/images/method.png" target="_blank" rel="noopener"><img class="flat" src="static/images/method.png" alt="SuperSafe overview: world model learned from simulation rollouts, budget-conditioned policy, optimal budget extraction and distillation, deployment"></a>
     </figure>
     <p class="caption has-text-centered">
-      Overview. A world model is learned from simulation rollouts. The budget-conditioned policy is optimized through world-model rollouts (inner problem),
-      the budget search picks the smallest budget <i>z</i><sup>&#9733;</sup> whose predicted value is safe (outer problem), and the robot runs the policy with that budget.
+      Overview. A world model is learned from simulation rollouts and used to solve the epigraph-form constrained problem.
+      A budget-conditioned policy is trained from an initial budget <i>z</i><sub>0</sub>; the optimal budget <i>z</i><sup>&#9733;</sup> is then read off the value function and distilled into a network for deployment.
     </p>
-    <p class="draft-note">Draft: this is the old Fig.&nbsp;2 (Dec&nbsp;3). The final paper uses a new figure (<code>fig/method_supersafe.pdf</code>, deployment box now reads z(t)&nbsp;&larr;&nbsp;z*(x)); swap it in before launch.</p>
+    <p class="draft-note">Draft: new Fig.&nbsp;2 from Overleaf (<code>fig/method_supersafe.pdf</code>, Dec&nbsp;12), caption follows the paper. A comment in the source says Sangli may redo this figure; re-check before launch.</p>
   </div>
 </section>
 
