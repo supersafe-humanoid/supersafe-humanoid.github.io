@@ -33,11 +33,11 @@
     .section-title::after { content:""; display:block; width:48px; height:3px; background:var(--accent); margin:0.6rem auto 0; border-radius:2px; }
     .section-sub { color: var(--muted); max-width: 46rem; margin: 0 auto 1.5rem; text-align:center; }
     .section.alt { background: var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    #rapid.alt { border-bottom:none; } #long.alt { border-top:none; }   /* the two stress-test sections read as one band */
     figure img { width: 100%; border-radius: 6px; box-shadow: 0 2px 10px rgba(15,23,42,0.08); }
     video { width: 100%; display:block; border-radius: 6px; background:#000; }
     .caption { font-size: 0.95rem; color: var(--muted); margin-top: 0.75rem; }
     .content p { color: var(--ink); line-height:1.7; }
-    .tldr { font-size: 1.08rem; line-height: 1.7; max-width: 52rem; margin: 1.5rem auto 0; }
     pre { background: #f3f5f8; border:1px solid var(--line); border-radius: 6px; font-size: 0.85rem; white-space: pre-wrap; color: var(--ink); }
     .todo { color: var(--muted); font-style: italic; }
     .draft-note { border:1px dashed #c0392b; color:#c0392b; border-radius:6px; padding:0.5rem 0.75rem; font-size:0.85rem; margin-top:0.75rem; }
@@ -62,9 +62,6 @@
     .zt-speed button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
     .zt-speed .zt-pp { min-width:4.2rem; }
 
-    /* teaser: 2x2 looping clips */
-    .teaser-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; }
-    .teaser-grid .cell { position:relative; }
     .vtag { position:absolute; left:8px; top:8px; padding:2px 8px; border-radius:999px; color:#fff; font-size:0.78rem;
            font-family:'Google Sans',sans-serif; }
     .t-head { background: var(--head); } .t-waist { background: var(--waist); } .t-legs { background: var(--legs); } .t-ground { background: var(--ground); }
@@ -80,22 +77,13 @@
     .card-v { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fff; }
     .card-v video { border-radius:0; aspect-ratio: 4 / 5; object-fit: cover; }
     .card-v .body { padding: 0.75rem 0.9rem 0.9rem; }
+    .card-v .body { text-align:center; }
     .card-v .name { font-family:'Google Sans',sans-serif; font-size:1.05rem; font-weight:600; }
-    .card-v .desc { color: var(--muted); font-size:0.88rem; margin-top:0.25rem; line-height:1.45; }
-    .speed { float:right; color: var(--muted); font-size:0.78rem; margin-top:0.2rem; }
     .dual-labels { display:grid; grid-template-columns: 1fr 1fr; text-align:center; color: var(--muted); font-size:0.85rem; margin-top:0.4rem; }
-    @media (max-width: 768px) { .teaser-grid { grid-template-columns: repeat(2, 1fr); } .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 
     .footer { background: #ffffff; border-top:1px solid var(--line); }
     .footer a { color: var(--accent); }
-    .stats { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin: 1.75rem auto 0; max-width: 56rem; }
-    .stat { border:1px solid var(--line); border-radius:10px; padding:0.9rem 1rem; background:#fff; text-align:center; }
-    .stat .num { font-family:'Google Sans',sans-serif; font-size:1.6rem; color: var(--accent); line-height:1.2; }
-    .stat .num small { font-size:0.95rem; color: var(--muted); }
-    .stat .lbl { color: var(--muted); font-size:0.82rem; margin-top:0.3rem; line-height:1.35; }
-    .stats-note { text-align:center; color: var(--muted); font-size:0.78rem; margin-top:0.5rem; }
-    .chips { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:0.6rem; }
-    .chip { border:1px solid var(--line); border-radius:999px; padding:1px 10px; font-size:0.8rem; color: var(--muted); background:#fff; }
     .steps { counter-reset: step; display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-top:1.25rem; }
     .steps li { list-style:none; border:1px solid var(--line); border-radius:10px; padding:0.8rem 0.9rem; background:#fff; font-size:0.9rem; line-height:1.5; }
     .steps li::before { counter-increment: step; content: counter(step); display:inline-block; width:22px; height:22px; border-radius:50%;
@@ -103,8 +91,10 @@
     .steps b { font-family:'Google Sans',sans-serif; }
     .long-block { margin-top: 2rem; }
     .long-block h3 { font-family:'Google Sans',sans-serif; font-size:1.15rem; margin-bottom:0.25rem; }
-    @media (max-width: 768px) { .stats, .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .steps { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } .publication-title { font-size:1.75rem !important; } }
+    .affil-logo { display:block; height:44px; width:auto; margin:0.6rem auto 0.3rem; }
+    figure img.clear { box-shadow:none; border:none; border-radius:0; background:transparent; }
     figure img.flat { box-shadow:none; border:1px solid var(--line); background:#fff; }
     @media (max-width: 768px) { figure.wide-fig { overflow-x:auto; } figure.wide-fig img { width:760px; max-width:none; } }
     /* phones get a one-column version of the results chart, and ragged-right text instead of justified */
@@ -138,13 +128,12 @@
     <a class="hide-sm" href="#video">Video</a>
     <a href="#dodges">Dodges</a>
     <a href="#rapid">Stress tests</a>
-    <a href="#sim">Results</a>
-    <a href="#budget">Safety budget</a>
+    <a href="#budget">Budget</a>
+    <a href="#sim">Baselines</a>
     <a href="#method">Method</a>
     <a class="hide-sm" href="#BibTeX">BibTeX</a>
   </div>
 </nav>
-
 <section class="hero">
   <div class="hero-body">
     <div class="container is-max-desktop has-text-centered">
@@ -157,7 +146,7 @@
         <span>Koushil Sreenath</span>
       </div>
       <div class="is-size-6 publication-authors affil">
-        <span>University of California, Berkeley</span><br>
+        <img class="affil-logo" src="static/images/berkeley_logo.png" alt="University of California, Berkeley" width="155" height="44">
         <span><sup>&dagger;</sup>Equal contribution</span>
       </div>
       <div class="link-block" style="margin-top:1rem;">
@@ -169,33 +158,14 @@
   </div>
 </section>
 
-<!-- Teaser: four dodge modes, real robot, 1x speed -->
-<section class="section" style="padding-top:0;">
+<section class="section" style="padding-top:0;" id="video">
   <div class="container is-max-desktop">
-    <div class="teaser-grid">
-      <div class="cell"><video src="static/videos/dodge_crouch.mp4" poster="static/videos/dodge_crouch.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-head">Head &middot; crouch</span></div>
-      <div class="cell"><video src="static/videos/dodge_sidestep.mp4" poster="static/videos/dodge_sidestep.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-waist">Waist &middot; lean away</span></div>
-      <div class="cell"><video src="static/videos/dodge_leglift.mp4" poster="static/videos/dodge_leglift.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-legs">Legs &middot; leg lift</span></div>
-      <div class="cell"><video src="static/videos/dodge_jump.mp4" poster="static/videos/dodge_jump.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="vtag t-ground">Ground &middot; jump</span></div>
-    </div>
-    <p class="tldr">
-      <b><i>Can a humanoid keep tracking agile human motions and still get out of the way?</i></b>
-      SuperSafe treats safety as a hard constraint on motion tracking. One policy, trained through a learned world model,
-      tracks all 40 LAFAN1 motions and learns a <i>budget</i> for how much tracking it may give up to stay safe.
-      On a Unitree G1 it crouches, leans, lifts a leg or jumps depending on where the obstacle comes from;
-      none of these dodges are in the motion data.
-    </p>
-    <div class="stats">
-      <div class="stat"><div class="num">1 <small>policy</small></div><div class="lbl">tracks all 40 LAFAN1 motions while dodging</div></div>
-      <div class="stat"><div class="num">90.8% <small>vs 58.0%</small></div><div class="lbl">dodge rate, ball, SuperSafe vs best baseline</div></div>
-      <div class="stat"><div class="num">93.5% <small>vs 31.0%</small></div><div class="lbl">dodge rate, ground stick, SuperSafe vs best baseline</div></div>
-      <div class="stat"><div class="num">&asymp;7&times;</div><div class="lbl">fewer collisions when an attack starts inside the learned safe set (ball)</div></div>
-    </div>
-    <p class="stats-note">Simulation results from the paper. Best baseline: the strongest of EFPPO, RCRL and PAC-MAN, each trained on the same five LAFAN1 clips.</p>
+    <video src="static/videos/demo_v28_720p.mp4" poster="static/videos/demo_v28_720p.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
+    <p class="draft-note">Draft: local 720p copy of the Twitter demo (v28). Koushil will put the full-quality version on YouTube; switch this to the YouTube embed then.</p>
   </div>
 </section>
 
-<section class="section alt">
+<section class="section alt" id="abstract">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Abstract</h2>
     <div class="content has-text-justified">
@@ -205,22 +175,14 @@
         SuperSafe formulates humanoid motion tracking as a safety-constrained optimal control problem and solves its epigraph form via bilevel optimization.
         In the inner problem, we learn a budget-conditioned tracking policy through a differentiable world model. The budget specifies how much tracking performance may be sacrificed to ensure safety.
         In the outer problem, we search for the optimal budget.
-        Our experiments show that the proposed method can track highly agile human motions on a physical humanoid robot while maintaining safety in dynamic environments.
+        Our experiments show that the proposed method enables a <i>single</i> policy to track highly agile human motions on a physical humanoid robot while maintaining safety in dynamic environments.
       </p>
     </div>
   </div>
 </section>
 
-<section class="section" id="video">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 section-title has-text-centered">Video</h2>
-    <video src="static/videos/demo_v27_720p.mp4" poster="static/videos/demo_v27_720p.jpg" controls playsinline preload="metadata"></video>
-    <p class="draft-note">Draft: local 720p copy of the Twitter demo (v27, 11&nbsp;MB). HX: YouTube is low priority, the local file is fine for the launch.</p>
-  </div>
-</section>
-
 <!-- Dodge modes, grouped by where the obstacle comes from (layout after the BARE project page) -->
-<section class="section alt" id="dodges">
+<section class="section" id="dodges">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Dodging Behaviors</h2>
     <p class="section-sub">One policy, real robot, 1&times; speed. The robot picks a different whole-body response depending on which body part the obstacle threatens.</p>
@@ -228,33 +190,32 @@
     <p class="legend has-text-centered"><span class="vtag-inline t-head">Head</span> stick at head height &nbsp; <span class="vtag-inline t-waist">Waist</span> at the torso &nbsp; <span class="vtag-inline t-legs">Legs</span> low, at the legs &nbsp; <span class="vtag-inline t-ground">Ground</span> swept along the floor</p>
     <div class="cards">
       <div class="card-v"><div class="cell"><video src="static/videos/dodge_crouch.mp4" poster="static/videos/dodge_crouch.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-head">Head</span></div>
-        <div class="body"><span class="speed">1&times;</span><div class="name">Crouch</div><div class="desc">Drops the head and torso under the swing, then stands back up into the motion.</div></div></div>
+        <div class="body"><div class="name">Crouch</div></div></div>
       <div class="card-v"><div class="cell"><video src="static/videos/dodge_bend.mp4" poster="static/videos/dodge_bend.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-head">Head</span></div>
-        <div class="body"><span class="speed">1&times;</span><div class="name">Forward bend</div><div class="desc">Bends forward at the waist so the stick passes over the back.</div></div></div>
-      <div class="card-v"><div class="cell"><video src="static/videos/dodge_sidestep.mp4" poster="static/videos/dodge_sidestep.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-waist">Waist</span></div>
-        <div class="body"><span class="speed">1&times;</span><div class="name">Lean away</div><div class="desc">Leans the torso away from the swing while keeping its balance.</div></div></div>
+        <div class="body"><div class="name">Forward bend</div></div></div>
+      <div class="card-v"><div class="cell"><video src="static/videos/dodge_lean.mp4" poster="static/videos/dodge_lean.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-waist">Waist</span></div>
+        <div class="body"><div class="name">Lean away</div></div></div>
       <div class="card-v"><div class="cell"><video src="static/videos/dodge_leglift.mp4" poster="static/videos/dodge_leglift.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-legs">Legs</span></div>
-        <div class="body"><span class="speed">1&times;</span><div class="name">Leg lift</div><div class="desc">Lifts the threatened leg over the stick on one foot.</div></div></div>
+        <div class="body"><div class="name">Leg lift</div></div></div>
       <div class="card-v"><div class="cell"><video src="static/videos/dodge_jump.mp4" poster="static/videos/dodge_jump.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-ground">Ground</span></div>
-        <div class="body"><span class="speed">1&times;</span><div class="name">Jump</div><div class="desc">Jumps with both feet as the stick sweeps under the robot.</div></div></div>
+        <div class="body"><div class="name">Jump</div></div></div>
       <div class="card-v"><div class="cell"><video src="static/videos/dodge_onelegjump.mp4" poster="static/videos/dodge_onelegjump.jpg" data-autoplay muted loop playsinline preload="none"></video><span class="vtag t-ground">Ground</span></div>
-        <div class="body"><span class="speed">1&times;</span><div class="name">Single-leg jump</div><div class="desc">Hops over the stick from one leg.</div></div></div>
+        <div class="body"><div class="name">Single-leg jump</div></div></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="rapid">
+<section class="section alt" id="rapid">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Stress Test: Rapid Consecutive Swings</h2>
-    <p class="section-sub">Swings come one after another with little time to recover. Side and wide views, synchronized, 1&times; speed.</p>
-    <video src="static/videos/rapid_d1_dualview.mp4" poster="static/videos/rapid_d1_dualview.jpg" data-autoplay muted loop playsinline preload="none"></video>
+    <p class="section-sub">Ten attacks within 16 seconds. Side and wide views, synchronized, 1&times; speed.</p>
+    <video src="static/videos/rapid_d1_dualview.mp4" poster="static/videos/rapid_d1_dualview.jpg" controls data-autoplay muted loop playsinline preload="none"></video>
     <div class="dual-labels"><span>Side view</span><span>Wide view</span></div>
-    <div class="chips"><span class="chip">Trial D1</span><span class="chip">16&nbsp;s</span><span class="chip">1&times; speed</span><span class="chip">two cameras, synchronized</span></div>
     <p class="draft-note">Draft: trial D1 (IMG_2699 + IMG_5883), 16&nbsp;s. The trial ends with a fall at about 20&nbsp;s, cut here.</p>
   </div>
 </section>
 
-<section class="section" id="long" style="padding-top:0;">
+<section class="section alt" id="long" style="padding-top:0;">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Over a Minute of Continuous Attacks</h2>
     <p class="section-sub">Two of the longest real-world runs, played in full at 1&times;. The robot keeps tracking its reference motion between attacks, and neither run ends in a fall.</p>
@@ -262,48 +223,18 @@
       <h3>Swung stick, from changing directions</h3>
       <video src="static/videos/long_d5_dualview.mp4" poster="static/videos/long_d5_dualview.jpg" controls muted playsinline preload="metadata"></video>
       <div class="dual-labels"><span>Side view</span><span>Wide view</span></div>
-      <div class="chips"><span class="chip">Trial D5</span><span class="chip">66&nbsp;s</span><span class="chip">1&times; speed</span><span class="chip">the operator walks around the robot</span></div>
     </div>
     <div class="long-block">
       <h3>Stick swept along the floor</h3>
       <video src="static/videos/long_j5_dualview.mp4" poster="static/videos/long_j5_dualview.jpg" controls muted playsinline preload="metadata"></video>
       <div class="dual-labels"><span>Side view</span><span>Wide view</span></div>
-      <div class="chips"><span class="chip">Trial J5</span><span class="chip">70&nbsp;s</span><span class="chip">1&times; speed</span><span class="chip">repeated sweeps under the feet</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="sim">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 section-title has-text-centered">Simulation Results</h2>
-    <p class="section-sub">Thousands of simulated attacks on the G1. SuperSafe dodges far more often than the baselines, and an attack that starts inside its learned safe set is 5&ndash;7&times; less likely to end in a collision.</p>
-    <figure class="wide-fig sim-fig">
-      <picture>
-        <source media="(max-width: 768px)" srcset="static/images/sim_results_mobile.svg">
-        <img class="flat" src="static/images/sim_results.svg" alt="Dodge rate of SuperSafe, ResSafe, PAC-MAN, RCRL and EFPPO for ball and ground stick attacks, and collision rate inside versus outside the learned safe set">
-      </picture>
-    </figure>
-    <p class="caption has-text-centered">
-      Dodge rate, top group: one policy for all 40 LAFAN1 motions; ResSafe adds a learned residual safety policy on top of a frozen tracking policy.
-      Bottom group: five LAFAN1 clips (dance, walk, fight, jumps, run); EFPPO, RCRL and PAC-MAN are trained on each clip separately, and SuperSafe is the same all-motion policy evaluated on those clips.
-      Collision rate: how often an attack ends in a collision when it starts inside or outside the learned safe set (18,312 ball and 17,973 ground-stick attacks in 2,048 environments).
-    </p>
-    <p class="draft-note">Draft: numbers checked against the Overleaf tables on Dec&nbsp;12 (baseline table, both blocks; Table&nbsp;III). If they change, edit and re-run <code>figures/web_sim_results.py</code>.</p>
-    <div class="long-block" style="margin-top:2.5rem;">
-      <h3>Same attacks, side by side: EFPPO vs SuperSafe</h3>
-      <video src="static/videos/sim_compare.mp4" poster="static/videos/sim_compare.jpg" data-autoplay muted loop playsinline preload="none"></video>
-      <p class="caption has-text-centered">
-        Both rows face the same ball throws, then the same ground-stick sweeps; left and right are two camera views of one rollout.
-        A ball or stick turns red when it hits the robot. EFPPO is hit again and again, while SuperSafe gets out of the way every time in this clip.
-      </p>
-      <p class="draft-note">Draft: cut from HX&rsquo;s <code>sim_efppo.mp4</code> (Nov&nbsp;27, 39&nbsp;s). The file has no labels; top&nbsp;=&nbsp;EFPPO, bottom&nbsp;=&nbsp;SuperSafe is inferred because only the top row ever turns red (about 18 hits vs none). HX: please confirm, and that the bottom row is the final policy. Re-cut with <code>website_tools/make_sim_compare.py</code>.</p>
     </div>
   </div>
 </section>
 
 <section class="section" id="budget">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 section-title has-text-centered">Learned Safety Budget</h2>
+    <h2 class="title is-3 section-title has-text-centered">Learned Budget</h2>
     <p class="section-sub">The budget <i>z<sub>t</sub></i> sets how far the policy may deviate from the reference motion to stay safe.
       The curves are the robot's own log, played in sync with the video. Click a plot to jump to that moment.</p>
 
@@ -312,7 +243,7 @@
       <div class="zt-grid">
       <video src="static/videos/zt_stick.mp4" poster="static/videos/zt_stick.jpg" data-autoplay muted loop playsinline preload="none"></video>
       <div class="zt-plot" title="Click to jump to this moment">
-        <img src="static/images/zt_stick.svg" alt="Safety budget z_t and stick-to-pelvis distance over the 4 s clip">
+        <img src="static/images/zt_stick.svg" alt="Budget z_t and the stick-to-robot distance in the xy-plane over the 4 s clip">
         <div class="zt-cursor"></div><div class="zt-dot"></div>
       </div>
       </div>
@@ -327,11 +258,11 @@
     </div>
 
     <div class="zt" data-key="head">
-      <h3 class="zt-title">Leaning away from a head-height swing</h3>
+      <h3 class="zt-title">Crouching under a head-height swing</h3>
       <div class="zt-grid">
       <video src="static/videos/zt_head.mp4" poster="static/videos/zt_head.jpg" data-autoplay muted loop playsinline preload="none"></video>
       <div class="zt-plot" title="Click to jump to this moment">
-        <img src="static/images/zt_head.svg" alt="Safety budget z_t and ball-to-pelvis distance over the 4 s clip">
+        <img src="static/images/zt_head.svg" alt="Budget z_t and the ball-to-robot distance over the 4 s clip">
         <div class="zt-cursor"></div><div class="zt-dot"></div>
       </div>
       </div>
@@ -340,7 +271,7 @@
         <span class="zt-speed"><button data-r="1">1&times;</button><button data-r="0.5">&frac12;&times;</button><button data-r="0.25">&frac14;&times;</button><button class="zt-pp">Pause</button></span>
       </div>
       <p class="caption has-text-centered">
-        <i>z<sub>t</sub></i> is highest (3.7, at 1.08&nbsp;s) while the stick is still coming in; the robot leans back as it passes closest (0.74&nbsp;m at 2.28&nbsp;s). This is the Ball setting: a marker on the stick&rsquo;s tip stands in for the ball.
+        <i>z<sub>t</sub></i> is highest (3.7, at 1.08&nbsp;s) while the stick is still coming in; the robot crouches under it as it passes closest (0.74&nbsp;m at 2.28&nbsp;s). This is the Ball setting: a marker on the stick&rsquo;s tip stands in for the ball.
         <a href="static/images/ball_zt.jpg" target="_blank" rel="noopener">Still frames</a>
       </p>
     </div>
@@ -348,7 +279,26 @@
   </div>
 </section>
 
-<section class="section alt" id="method">
+<section class="section alt" id="sim">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 section-title has-text-centered">Baseline Comparison</h2>
+    <p class="section-sub">Thousands of simulated attacks on the G1. SuperSafe dodges far more often than the baselines, and an attack that starts inside its candidate safe set is 5&ndash;7&times; less likely to end in a collision.</p>
+    <figure class="wide-fig sim-fig">
+      <picture>
+        <source media="(max-width: 768px)" srcset="static/images/sim_results_mobile.svg">
+        <img class="flat" src="static/images/sim_results.svg" alt="Dodge rate of SuperSafe, ResSafe, PAC-MAN, RCRL and EFPPO for ball and ground stick attacks, and collision rate inside versus outside the candidate safe set">
+      </picture>
+    </figure>
+    <p class="caption has-text-centered">
+      Dodge rate, top group: one policy for all 40 LAFAN1 motions; ResSafe adds a learned residual safety policy on top of a frozen tracking policy.
+      Bottom group: five LAFAN1 clips (dance, walk, fight, jumps, run); EFPPO, RCRL and PAC-MAN are trained on each clip separately, and SuperSafe is the same all-motion policy evaluated on those clips.
+      Collision rate: how often an attack ends in a collision when it starts inside or outside the candidate safe set (18,312 ball and 17,973 ground-stick attacks in 2,048 environments).
+    </p>
+    <p class="draft-note">Draft: numbers checked against the Overleaf tables on Dec&nbsp;12 (baseline table, both blocks; Table&nbsp;III). If they change, edit and re-run <code>figures/web_sim_results.py</code>.</p>
+  </div>
+</section>
+
+<section class="section" id="method">
   <div class="container is-max-desktop">
     <h2 class="title is-3 section-title has-text-centered">Method</h2>
     <div class="content has-text-justified">
@@ -365,25 +315,11 @@
       <li><b>Deployment.</b> The budget network picks <i>z<sub>t</sub></i> from the current observation; the policy tracks the motion within it.</li>
     </ol>
     <figure class="wide-fig" style="margin-top:1.75rem;">
-      <a href="static/images/method.png" target="_blank" rel="noopener"><img class="flat" src="static/images/method.png" alt="SuperSafe overview: world model learned from simulation rollouts, budget-conditioned policy, optimal budget extraction and distillation, deployment"></a>
+      <a href="static/images/method.png" target="_blank" rel="noopener"><img class="clear" src="static/images/method.png" alt="SuperSafe overview: world model learning, budget-conditioned policy learning through world-model rollouts, budget search that distills the optimal budget into z_phi, and deployment with pi_theta(o, z_phi(o))"></a>
     </figure>
     <p class="caption has-text-centered">
       Overview. A world model is learned from simulation rollouts and used to solve the epigraph-form constrained problem.
-      A budget-conditioned policy is trained from an initial budget <i>z</i><sub>0</sub>; the optimal budget <i>z</i><sup>&#9733;</sup> is then read off the value function and distilled into a network for deployment.
-    </p>
-    <p class="draft-note">Draft: new Fig.&nbsp;2 from Overleaf (<code>fig/method_supersafe.pdf</code>, Dec&nbsp;12), caption follows the paper. A comment in the source says Sangli may redo this figure; re-check before launch.</p>
-  </div>
-</section>
-
-<section class="section" id="spec">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 section-title has-text-centered">Safety Specification</h2>
-    <figure>
-      <img src="static/images/corridors.jpg" alt="Collision spheres used in the safety constraints">
-    </figure>
-    <p class="caption has-text-centered">
-      Collision spheres used in the safety constraints. (a) Ball: spheres on the tracked bodies. (b) Ground Stick: each ankle sphere is replaced by three foot spheres.
-      (c) The ankle sphere for the Ball. (d) The foot spheres for the Ground Stick.
+      A budget-conditioned policy is trained from an initial budget <i>z</i><sub>0</sub>; the optimal budget <i>z</i><sup>&#9733;</sup> is then read off the value function and distilled into a network <i>z</i><sub>&#966;</sub> for deployment.
     </p>
   </div>
 </section>
@@ -393,7 +329,7 @@
     <h2 class="title is-3 section-title has-text-centered">Limitations</h2>
     <div class="content has-text-justified">
       <p>
-        The learned safe set is a <i>candidate</i> certificate, not a guarantee. Under domain randomization (foot friction, torso mass offset, encoder bias),
+        The candidate safe set is learned, so it is not a guarantee. Under domain randomization (foot friction, torso mass offset, encoder bias),
         8.5% of ball attacks and 12.0% of ground-stick attacks that start inside it still end in a collision, against about 60% for attacks that start outside it.
         Neural-network approximation adds further error. Future work will improve the certificate, for example by fine-tuning it with the policy fixed,
         and study the role of first-order gradients from the world model in a fuller ablation.
@@ -441,11 +377,17 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var v = e.target;
-        if (e.isIntersecting) { if (v.dataset.userPaused) return; var p = v.play(); if (p) p.catch(function () { v.controls = true; }); }
-        else { v.pause(); }
+        if (e.isIntersecting) { v.dataset.vis = '1'; if (v.dataset.userPaused) return; var p = v.play(); if (p) p.catch(function () { v.controls = true; }); }
+        else { v.dataset.vis = ''; v.pause(); }
       });
     }, { threshold: 0.1 });
-    vids.forEach(function (v) { io.observe(v); });
+    vids.forEach(function (v) {
+      io.observe(v);
+      if (v.controls && !v.closest('.zt')) {
+        v.addEventListener('pause', function () { if (v.dataset.vis) v.dataset.userPaused = '1'; });
+        v.addEventListener('play', function () { delete v.dataset.userPaused; });
+      }
+    });
   })();
   // z_t plots: a cursor and a dot follow the video; click the plot to jump, buttons set the speed (1/2x to start).
   (function () {
