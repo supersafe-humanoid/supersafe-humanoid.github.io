@@ -175,7 +175,7 @@
         SuperSafe formulates humanoid motion tracking as a safety-constrained optimal control problem and solves its epigraph form via bilevel optimization.
         In the inner problem, we learn a budget-conditioned tracking policy through a differentiable world model. The budget specifies how much tracking performance may be sacrificed to ensure safety.
         In the outer problem, we search for the optimal budget.
-        Our experiments show that the proposed method can track highly agile human motions on a physical humanoid robot while maintaining safety in dynamic environments.
+        Our experiments show that the proposed method enables a <i>single</i> policy to track highly agile human motions on a physical humanoid robot while maintaining safety in dynamic environments.
       </p>
     </div>
   </div>
@@ -315,13 +315,12 @@
       <li><b>Deployment.</b> The budget network picks <i>z<sub>t</sub></i> from the current observation; the policy tracks the motion within it.</li>
     </ol>
     <figure class="wide-fig" style="margin-top:1.75rem;">
-      <a href="static/images/method.png" target="_blank" rel="noopener"><img class="clear" src="static/images/method.png" alt="SuperSafe overview: world model learned from simulation rollouts, budget-conditioned policy, optimal budget extraction and distillation, deployment"></a>
+      <a href="static/images/method.png" target="_blank" rel="noopener"><img class="clear" src="static/images/method.png" alt="SuperSafe overview: world model learning, budget-conditioned policy learning through world-model rollouts, budget search that distills the optimal budget into z_phi, and deployment with pi_theta(o, z_phi(o))"></a>
     </figure>
     <p class="caption has-text-centered">
       Overview. A world model is learned from simulation rollouts and used to solve the epigraph-form constrained problem.
-      A budget-conditioned policy is trained from an initial budget <i>z</i><sub>0</sub>; the optimal budget <i>z</i><sup>&#9733;</sup> is then read off the value function and distilled into a network for deployment.
+      A budget-conditioned policy is trained from an initial budget <i>z</i><sub>0</sub>; the optimal budget <i>z</i><sup>&#9733;</sup> is then read off the value function and distilled into a network <i>z</i><sub>&#966;</sub> for deployment.
     </p>
-    <p class="draft-note">Draft: new Fig.&nbsp;2 from Overleaf (<code>fig/method_supersafe.pdf</code>, Dec&nbsp;12), caption follows the paper. A comment in the source says Sangli may redo this figure; re-check before launch.</p>
   </div>
 </section>
 
