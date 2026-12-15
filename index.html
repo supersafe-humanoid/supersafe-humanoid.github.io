@@ -40,7 +40,6 @@
     .content p { color: var(--ink); line-height:1.7; }
     pre { background: #f3f5f8; border:1px solid var(--line); border-radius: 6px; font-size: 0.85rem; white-space: pre-wrap; color: var(--ink); }
     .todo { color: var(--muted); font-style: italic; }
-    .draft-note { border:1px dashed #c0392b; color:#c0392b; border-radius:6px; padding:0.5rem 0.75rem; font-size:0.85rem; margin-top:0.75rem; }
 
     /* z_t plots in sync with the clips (data and plot geometry: static/js/zt_data.js, from figures/web_zt_sync.py) */
     .zt { margin-top: 1.75rem; }
@@ -160,8 +159,7 @@
 
 <section class="section" style="padding-top:0;" id="video">
   <div class="container is-max-desktop">
-    <video src="static/videos/demo_v28_720p.mp4" poster="static/videos/demo_v28_720p.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
-    <p class="draft-note">Draft: local 720p copy of the Twitter demo (v28). Koushil will put the full-quality version on YouTube; switch this to the YouTube embed then.</p>
+    <video src="static/videos/demo_v33_720p.mp4" poster="static/videos/demo_v33_720p.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
   </div>
 </section>
 
@@ -211,7 +209,6 @@
     <p class="section-sub">Ten attacks within 16 seconds. Side and wide views, synchronized, 1&times; speed.</p>
     <video src="static/videos/rapid_d1_dualview.mp4" poster="static/videos/rapid_d1_dualview.jpg" controls data-autoplay muted loop playsinline preload="none"></video>
     <div class="dual-labels"><span>Side view</span><span>Wide view</span></div>
-    <p class="draft-note">Draft: trial D1 (IMG_2699 + IMG_5883), 16&nbsp;s. The trial ends with a fall at about 20&nbsp;s, cut here.</p>
   </div>
 </section>
 
@@ -275,7 +272,6 @@
         <a href="static/images/ball_zt.jpg" target="_blank" rel="noopener">Still frames</a>
       </p>
     </div>
-    <p class="draft-note">Draft: z<sub>t</sub> log and video time offsets from HX (Dec 12), 4&nbsp;s per clip.</p>
   </div>
 </section>
 
@@ -294,7 +290,6 @@
       Bottom group: five LAFAN1 clips (dance, walk, fight, jumps, run); EFPPO, RCRL and PAC-MAN are trained on each clip separately, and SuperSafe is the same all-motion policy evaluated on those clips.
       Collision rate: how often an attack ends in a collision when it starts inside or outside the candidate safe set (18,312 ball and 17,973 ground-stick attacks in 2,048 environments).
     </p>
-    <p class="draft-note">Draft: numbers checked against the Overleaf tables on Dec&nbsp;12 (baseline table, both blocks; Table&nbsp;III). If they change, edit and re-run <code>figures/web_sim_results.py</code>.</p>
   </div>
 </section>
 
@@ -329,13 +324,12 @@
     <h2 class="title is-3 section-title has-text-centered">Limitations</h2>
     <div class="content has-text-justified">
       <p>
-        The candidate safe set is learned, so it is not a guarantee. Under domain randomization (foot friction, torso mass offset, encoder bias),
+        The candidate safe set is learned, so it is not a guarantee. Under domain randomization (foot friction, torso center-of-mass offset, joint encoder bias),
         8.5% of ball attacks and 12.0% of ground-stick attacks that start inside it still end in a collision, against about 60% for attacks that start outside it.
         Neural-network approximation adds further error. Future work will improve the certificate, for example by fine-tuning it with the policy fixed,
         and study the role of first-order gradients from the world model in a fuller ablation.
       </p>
     </div>
-    <p class="draft-note">Draft: summarized from the paper&rsquo;s Discussion (&ldquo;Safety certificate&rdquo;) and Conclusion. HX / Sangli: OK to state this on the page?</p>
   </div>
 </section>
 
@@ -350,8 +344,8 @@
   note   = {Preprint}
 }</code></pre></div>
     <h3 class="title is-5" style="margin-top:2rem;">Acknowledgements</h3>
-    <p>We thank Yufeng Chi, Yiyang Shao, Frank Wang and Zihan Chen for their support during the experiments.</p>
-    <p class="draft-note">Draft: same names as the paper. The paper&rsquo;s funding sentence is still a placeholder (&ldquo;xxx funding source&rdquo;); add it here once it is filled in.</p>
+    <p>We thank Yufeng Chi, Yiyang Shao, Frank Wang and Zihan Chen for their support during the experiments.
+    This work was supported in part by Design of Robustly Implementable Autonomous and Intelligent Machines, DARPA award number HR00112490425.</p>
   </div>
 </section>
 
